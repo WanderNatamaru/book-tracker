@@ -152,3 +152,59 @@ main {
     border: 1px solid #bbb;
     border-radius: 4px;
 }
+
+.stat-cards {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background-color: #f4f4f4;
+    border-radius: 8px;
+    padding: 16px 24px;
+    min-width: 120px;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.stat-label {
+    color: #666;
+    margin-top: 4px;
+}
+
+.bar-track {
+    background-color: #e0e0e0;
+    border-radius: 6px;
+    height: 20px;
+    overflow: hidden;
+    max-width: 500px;
+}
+
+.bar-track.small {
+    height: 14px;
+    flex-grow: 1;
+}
+
+.bar-fill {
+    background-color: #27ae60;
+    height: 100%;
+}
+
+.breakdown-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 500px;
+    margin-bottom: 8px;
+}
+
+.breakdown-label {
+    width: 110px;
+}

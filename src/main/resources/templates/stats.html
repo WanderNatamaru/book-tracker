@@ -12,7 +12,59 @@ xmlns:th="http://www.thymeleaf.org">
     <body>
         <div th:replace="~{fragments/header :: header}"></div>
         <main>
-            This is the book tracker prototype. You are on the stats page
+            <h1>Stats</h1>
+
+            <p th:if="${total == 0}">No books yet. <a th:href="@{/books/new}">Add some to see your stats</a></p>
+            <div th:unless="${total == 0}">
+
+                <!-- Summary Cards -->
+                <div class="stat-cards">
+                    <div class="stat-card">
+                        <div class="stat-number" th:text="${totalBooks}">0</div>
+                        <div class="stat-label">Total Books</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" th:text="${readCount}">0</div>
+                        <div class="stat-label">Read</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" th:text="${unreadCount}">0</div>
+                        <div class="stat-label">Unread</div>
+                    </div>
+                     <div class="stat-card">
+                        <div class="stat-number" th:text="${soiledCount}">0</div>
+                        <div class="stat-label">Soiled</div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <h2>Reading Progress</h2>
+                <div class="bar-track">
+                    <div class="bar-fill" th:style="'width: ' + ${percentRead} + '%'"></div>
+                </div>
+                <p><span th:text="${percentRead}">0</span>% of your library read</p>
+
+                <!-- Breakdown by Language -->
+                <h2>By Language</h2>
+                <div class="breakdown-row" th:each="entry : ${byLanguage}">
+                    <span class="breakdown-label" th:text="${entry.key}">ENGLISH</span>
+                    <div class="bar-track small">
+                        <div class="bar-fill" th:style="'width: ' + ${entry.value * 100 / totalBooks} + '%'"></div>
+                        <span th:text="${entry.value}">0</span>
+                    </div>
+                </div>
+
+                <!-- By Format -->
+                 <h2>By Format</h2>
+                <div class="breakdown-row" th:each="entry : ${byFormat}">
+                    <span class="breakdown-label" th:text="${entry.key}">ENGLISH</span>
+                    <div class="bar-track small">
+                        <div class="bar-fill" th:style="'width: ' + ${entry.value * 100 / totalBooks} + '%'"></div>
+                        <span th:text="${entry.value}">0</span>
+                    </div>
+                </div>
+
+            </div>
         </main>
     </body>
 </html>

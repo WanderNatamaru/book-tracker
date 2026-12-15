@@ -10,9 +10,4 @@ public class HomeController {
     public String home() {
         return "home";
     }
-
-    @GetMapping("/stats")
-    public String stats() {
-        return "stats";
-    }
 }
