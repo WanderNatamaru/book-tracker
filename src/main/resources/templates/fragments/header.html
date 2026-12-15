@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+    <header th:fragment="header">
+        <img th:src="@{/images/UmeReadingIcon.png}" alt="" style="max-width: 70%; max-height: 70%; border-radius: 70%; padding: 0 5px;">
+
+        <a class="brand" th:href="@{/}">Book Tracker</a>
+
+        <nav>
+            <a th:href="@{/library}">Library</a>
+            <a th:href="@{/stats}">Stats</a>
+        </nav>
+
+        <a class="add-button" th:href="@{/books/new}">Add book</a>
+    </header>
+
+</body>
+</html>

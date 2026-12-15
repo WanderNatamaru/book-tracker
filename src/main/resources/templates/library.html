@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Library | Book Tracker</title>
+        <!-- Load CSS -->
+        <link rel="stylesheet" th:href="@{/css/styles.css}">
+        <!-- Load favicon -->
+        <link rel="icon" type="image/png" th:href="@{/images/ninofavicon.jpg}">
+    </head>
+
+    <body>
+        <div th:replace="~{fragments/header :: header}"></div>
+        <main>
+            <h1>Library</h1>
+
+            <!-- Search and Filter -->
+            <form th:action="@{/library}" method="get" class="search-form">
+                <input type="text" name="search" th:value="${search}"
+                    placeholder="Search title, author, or series">
+
+                <select name="language">
+                    <option value="">All languages</option>
+                    <option th:each="l : ${languages}"
+                            th:value="${l}" th:text="${l}"
+                            th:selected="${language == l}"></option>
+                </select>
+
+                <select name="format">
+                    <option value="">All formats</option>
+                    <option th:each="f : ${formats}"
+                            th:value="${f}" th:text="${f}"
+                            th:selected="${format == f}"></option>
+                </select>
+
+                <select name="read">
+                    <option value="">Read and unread</option>
+                    <option value="true" th:selected="${read == true}">Read</option>
+                    <option value="false" th:selected="${read == false}">Unread</option>
+                </select>
+
+                <button type="submit">Apply</button>
+                <a th:if="${filtersActive}" th:href="@{/library}">Clear</a>
+            </form>
+            <p th:if="${#lists.isEmpty(books)}"
+            th:text="${filtersActive} ? 'No books match your search or filters.' : 'No books yet.'">
+                <a th:href="@{/books/new}">Add books</a>
+            </p>
+
+            <!-- Display Books -->
+            <table th:unless="${#lists.isEmpty(books)}">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Language</th>
+                        <th>Format</th>
+                        <th>Series</th>
+                        <th>Read?</th>
+                        <th></th>   <!-- NEW: empty header for the button column -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="book : ${books}">
+                        <td th:text="${book.title}">Title</td>
+                        <td th:text="${book.author}">Author</td>
+                        <td th:text="${book.language}">Language</td>
+                        <td th:text="${book.format}">Format</td>
+                        <td>
+                            <span th:if="${book.seriesName != null}" th:text="${book.seriesName}"></span>
+                            <span th:if="${book.seriesName != null and book.volumeNumber != null and book.volumeNumber > 0}"
+                                th:text="${' #' + book.volumeNumber}"></span>
+                        </td>
+                        <td th:text="${book.read} ? 'Yes' : 'No'">No</td>
+                        <td>   <!-- Delete Feature -->
+                            <form th:action="@{/books/{id}/delete(id=${book.id})}"
+                                method="post"
+                                onsubmit="return confirm('Delete this book?');">
+                                <button type="submit" class="delete-button">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </body>
+</html>

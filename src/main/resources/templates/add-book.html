@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Add Book | Book Tracker</title>
+        <!-- Load CSS -->
+        <link rel="stylesheet" th:href="@{/css/styles.css}">
+        <!-- Load favicon -->
+        <link rel="icon" type="image/png" th:href="@{/images/ninofavicon.jpg}">
+    </head>
+
+    <body>
+        <div th:replace="~{fragments/header :: header}"></div>
+
+        <main class="center-element">
+            <h1>Add a book</h1>
+
+            <form th:action="@{/books}" th:object="${book}" method="post" class="book-form">
+                <label>Title *
+                    <input type="text" th:field="*{title}" required>
+                </label>
+
+                <label>Author *
+                    <input type="text" th:field="*{author}" required>
+                </label>
+
+                <label>Language *
+                    <select th:field="*{language}" required>
+                        <option value="">-- choose --</option>
+                        <option th:each="l : ${languages}" th:value="${l}" th:text="${l}"></option>
+                    </select>
+                </label>
+
+                <label>Format *
+                    <select th:field="*{format}" required>
+                        <option value="">-- choose --</option>
+                        <option th:each="f : ${formats}" th:value="${f}" th:text="${f}"></option>
+                    </select>
+                </label>
+
+                <label>Series Name
+                    <input type="text" th:field="*{seriesName}">
+                </label>
+
+                <label>Volume Number
+                    <input type="number" min="1" th:field="*{volumeNumber}">
+                </label>
+
+                <label>Date
+                    <input type="date" th:field="*{date}">
+                </label>
+
+                <label>Cover image URL
+                    <input type="url" th:field="*{coverUrl}">
+                </label>
+
+                <label>Notes
+                    <textarea rows="4" th:field="*{notes}"></textarea>
+                </label>
+
+                <label class="checkbox">
+                    <input type="checkbox" th:field="*{read}"> I've read this book
+                </label>
+
+                <label class="checkbox">
+                    <input type="checkbox" th:field="*{soiled}"> This copy is soiled
+                </label>
+
+                <button type="submit">Save book</button>
+            </form>
+        </main>
+    </body>
+</html>

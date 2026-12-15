@@ -1,0 +1,154 @@
+body {
+    margin: 0;                      /* remove the default gap around the page */
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;                  /* put the children in a row */
+    align-items: center;            /* center them vertically */
+    background-color: #2c3e50;      /* the bar's color */
+    padding: 0 24px;
+    height: 60px;
+}
+
+.brand {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;          /* remove the underline */
+    margin-right: 32px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;                      /* space between Library and Stats */
+    flex-grow: 1;                   /* take all leftover space, pushing the button right */
+}
+
+nav a { /* Styling for the nav links */
+    color: #ecf0f1;
+    text-decoration: none;
+}
+
+nav a:hover { /* When you hover over the nav links */
+    text-decoration: underline;
+}
+
+main {
+    padding: 24px;
+}
+
+.add-button {
+    background-color: #27ae60;
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+.add_button:hover {
+    background-color: #219150;
+}
+
+.book-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 480px;
+}
+
+.book-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: bold;
+}
+
+.book-form label.checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+}
+
+.book-form input[type="text"],
+.book-form input[type="number"],
+.book-form input[type="date"],
+.book-form input[type="url"],
+.book-form select,
+.book-form textarea {
+    padding: 8px;
+    font-size: 15px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+.book-form button {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.book-form button:hover {
+    background-color: #219150;
+}
+
+.center-element {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.delete-button {
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background-color: #a93226;
+}
+
+.search-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-form input[type="text"] {
+    padding: 8px;
+    font-size: 15px;
+    width: 300px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    flex-wrap: wrap;   /* lets the controls wrap on narrow screens */
+}
+
+.search-form button {
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    font-size: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background-color: #1f2d3a;
+}
+
+.search-form select {
+    padding: 8px;
+    font-size: 15px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
