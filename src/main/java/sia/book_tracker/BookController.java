@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+// FIXME: The date isn't saving on books
 
 @Controller
 @RequestMapping("/books")
@@ -30,9 +31,28 @@ public class BookController {
     @PostMapping
     public String saveBook(@ModelAttribute("book") Book book) {
         // Convert blank boxes to null
-        book.setSeriesName(convertBlankToNull(book.getSeriesName()));
-        book.setCoverUrl(convertBlankToNull(book.getCoverUrl()));
-        book.setNotes(convertBlankToNull(book.getNotes()));
+        cleanUp(book);
+        bookRepository.save(book);
+        return "redirect:/library";
+    }
+
+    // Shows the edit form
+    @GetMapping("/{id}/edit")
+    public String showEditForm(@PathVariable Long id, Model model) {
+        Book book = bookRepository.findById(id).orElse(null);
+        if (book == null) {
+            return "redirect:/library";
+        }
+        model.addAttribute("book", book);
+        model.addAttribute("languages", BookLanguage.values());
+        model.addAttribute("formats", BookFormat.values());
+        return "add-book";
+    }
+
+    @PostMapping("/{id}")
+    public String updateBook(@PathVariable Long id, Model model, @ModelAttribute("book") Book book) {
+        book.setId(id);
+        cleanUp(book);
         bookRepository.save(book);
         return "redirect:/library";
     }
@@ -45,5 +65,11 @@ public class BookController {
 
     private String convertBlankToNull(String text) {
         return (text == null || text.isBlank()) ? null : text.trim();
+    }
+
+    private void cleanUp(Book book) {
+        book.setSeriesName(convertBlankToNull(book.getSeriesName()));
+        book.setCoverUrl(convertBlankToNull(book.getCoverUrl()));
+        book.setNotes(convertBlankToNull(book.getNotes()));
     }
 }

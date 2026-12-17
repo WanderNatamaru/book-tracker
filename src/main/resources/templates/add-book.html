@@ -7,17 +7,20 @@ xmlns:th="http://www.thymeleaf.org">
         <link rel="stylesheet" th:href="@{/css/styles.css}">
         <!-- Load favicon -->
         <link rel="icon" type="image/png" th:href="@{/images/ninofavicon.jpg}">
-        <!-- Load JS -->
-         <script th:src="@{/js/add-book.js}" defer></script>
+        <!-- Load JS (Only loads if the user is adding a new book) -->
+        <script th:if="${book.id == null}" th:src="@{/js/add-book.js}" defer></script> 
     </head>
 
     <body>
         <div th:replace="~{fragments/header :: header}"></div>
 
         <main class="center-element">
-            <h1>Add a book</h1>
+            <h1 th:text="${book.id == null} ? 'Add a book' : 'Edit book'">Add a book</h1>
 
-            <form id="add-book-form" th:action="@{/books}" th:object="${book}" method="post" class="book-form">
+            <!-- Adding and editing a book will use this same html file. -->
+            <!-- Thymeleaf will check whether or not the book object is null. If it is, then the user is adding a book. Else, the user is editing a book. -->
+            <form id="add-book-form" th:action="${book.id == null} ? @{/books} : @{/books/{id}(id=${book.id})}"
+      th:object="${book}" method="post" class="book-form">
                 <label>Title *
                     <input type="text" th:field="*{title}" required>
                 </label>
@@ -69,7 +72,11 @@ xmlns:th="http://www.thymeleaf.org">
                 </label>
 
                 <button type="submit">Save book</button>
+                <a th:href="@{/library}">Cancel</a>
             </form>
+
         </main>
+
+        <div th:replace="~{fragments/footer :: footer}"></div>
     </body>
 </html>
