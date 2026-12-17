@@ -55,9 +55,19 @@ xmlns:th="http://www.thymeleaf.org">
                 </div>
 
                 <!-- By Format -->
-                 <h2>By Format</h2>
+                <h2>By Format</h2>
                 <div class="breakdown-row" th:each="entry : ${byFormat}">
                     <span class="breakdown-label" th:text="${entry.key}">ENGLISH</span>
+                    <div class="bar-track small">
+                        <div class="bar-fill" th:style="'width: ' + ${entry.value * 100 / totalBooks} + '%'"></div>
+                        <span th:text="${entry.value}">0</span>
+                    </div>
+                </div>
+
+                <!-- By Author -->
+                <h2>By Author</h2>
+                <div class="breakdown-row" th:each="entry : ${byAuthor}">
+                    <span class="breakdown-label" th:text="${entry.key}">Author</span>
                     <div class="bar-track small">
                         <div class="bar-fill" th:style="'width: ' + ${entry.value * 100 / totalBooks} + '%'"></div>
                         <span th:text="${entry.value}">0</span>

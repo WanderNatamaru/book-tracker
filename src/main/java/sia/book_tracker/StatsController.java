@@ -36,6 +36,9 @@ public class StatsController {
         // Group books by format
         Map<BookFormat, Long> byFormat = books.stream().filter(b -> b.getFormat() != null).collect(Collectors.groupingBy(Book::getFormat, TreeMap::new, Collectors.counting()));
 
+        // Group books by author
+        Map<String, Long> byAuthor = books.stream().filter(b -> b.getAuthor() != null).collect(Collectors.groupingBy(Book::getAuthor, TreeMap::new, Collectors.counting()));
+
         model.addAttribute("totalBooks", totalBooks);
         model.addAttribute("readCount", readCount);
         model.addAttribute("unreadCount", unreadCount);
@@ -43,6 +46,7 @@ public class StatsController {
         model.addAttribute("percentRead", percentRead);
         model.addAttribute("byLanguage", byLanguage);
         model.addAttribute("byFormat", byFormat);
+        model.addAttribute("byAuthor", byAuthor);
         return "stats";
     }
     
