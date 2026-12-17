@@ -28,6 +28,7 @@ nav {
 nav a { /* Styling for the nav links */
     color: #ecf0f1;
     text-decoration: none;
+    transition: text-decoration 0.3s ease;
 }
 
 nav a:hover { /* When you hover over the nav links */
@@ -44,6 +45,7 @@ main {
     text-decoration: none;
     padding: 8px 16px;
     border-radius: 6px;
+    transition: background-color 0.3s ease;
 }
 
 .add_button:hover {
@@ -207,4 +209,8 @@ main {
 
 .breakdown-label {
     width: 110px;
+}
+
+.home-section {
+    text-align: center;
 }
