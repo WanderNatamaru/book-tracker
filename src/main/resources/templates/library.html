@@ -57,7 +57,7 @@ xmlns:th="http://www.thymeleaf.org">
                         <th>Format</th>
                         <th>Series</th>
                         <th>Read?</th>
-                        <th></th>   <!-- NEW: empty header for the button column -->
+                        <th></th>   <!-- empty header for the button column -->
                     </tr>
                 </thead>
                 <tbody>
@@ -72,16 +72,24 @@ xmlns:th="http://www.thymeleaf.org">
                                 th:text="${' #' + book.volumeNumber}"></span>
                         </td>
                         <td th:text="${book.read} ? 'Yes' : 'No'">No</td>
-                        <td>   <!-- Delete Feature -->
-                            <form th:action="@{/books/{id}/delete(id=${book.id})}"
+                        <td>   <!-- Edit & Delete Feature -->
+                            <div class="book-actions">
+                                <a class="edit-button" th:href="@{/books/{id}/edit(id=${book.id})}">Edit</a>
+
+                                <form th:action="@{/books/{id}/delete(id=${book.id})}"
                                 method="post"
                                 onsubmit="return confirm('Delete this book?');">
-                                <button type="submit" class="delete-button">Delete</button>
-                            </form>
+                                    <button type="submit" class="delete-button">Delete</button>
+                                </form>
+                            </div>
+                            
                         </td>
                     </tr>
                 </tbody>
             </table>
+
         </main>
+
+        <div th:replace="~{fragments/footer :: footer}"></div>
     </body>
 </html>
