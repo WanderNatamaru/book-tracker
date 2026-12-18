@@ -14,7 +14,8 @@ Creating/Adding/Deleting a book
 ```mermaid
 graph TD;
     Browser-->BookController;
-    BookController-->Database[(H2 Database)];
+    BookController-->BookRepository;
+    BookRepository-->Database[(H2 Database)];
     BookController-->Template[Thymeleaf Page];
     Template-->Browser;
 ```
