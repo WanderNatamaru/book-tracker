@@ -8,11 +8,11 @@ import java.util.List;
 
 @Controller
 public class LibraryController {
-    private final BookRepository bookRepository;
+    private final BookService bookService;
 
-    public LibraryController(BookRepository bookRepository) {
-        this.bookRepository = bookRepository;
-    }
+    public LibraryController(BookService bookService) {
+        this.bookService = bookService;
+    } 
 
     @GetMapping("/library")
     public String library(
@@ -22,14 +22,13 @@ public class LibraryController {
         @RequestParam(name = "read", required = false) Boolean read, 
         Model model) {
         
-        // An empty string matches every book, so no special case is needed
-        String searchText = (search == null) ? "" : search.trim();
 
-        List<Book> books = bookRepository.filter(searchText, language, format, read);
-        boolean isFilterActive = !searchText.isEmpty() || language != null || format != null || read != null;
+        // List<Book> books = bookRepository.filter(searchText, language, format, read);
+        List<Book> books = bookService.filter(search, language, format, read);
+        boolean isFilterActive = search != null && !search.isEmpty() || language != null || format != null || read != null;
         
         model.addAttribute("books", books); // Gets the list of all books and adds as a variable named "books"
-        model.addAttribute("search", searchText);
+        model.addAttribute("search", search);
         model.addAttribute("language", language);
         model.addAttribute("format", format);
         model.addAttribute("read", read);
