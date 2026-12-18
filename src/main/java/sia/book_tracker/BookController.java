@@ -13,33 +13,32 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 @RequestMapping("/books")
 public class BookController {
-    private final BookRepository bookRepository;
+    private final BookService bookService;
 
-    public BookController(BookRepository bookRepository) {
-        this.bookRepository = bookRepository;
+    public BookController(BookService bookService) {
+        this.bookService = bookService;
     }
 
     @GetMapping("/new")
     public String showAddForm(Model model) {
-        model.addAttribute("books", bookRepository.findAll());
+        model.addAttribute("books", bookService.findAll());
         model.addAttribute("book", new Book());
         model.addAttribute("languages", BookLanguage.values());
         model.addAttribute("formats", BookFormat.values());
         return "add-book";
     }
 
+    // Adding a book to the database
     @PostMapping
     public String saveBook(@ModelAttribute("book") Book book) {
-        // Convert blank boxes to null
-        cleanUp(book);
-        bookRepository.save(book);
+        bookService.add(book);
         return "redirect:/library";
     }
 
     // Shows the edit form
     @GetMapping("/{id}/edit")
     public String showEditForm(@PathVariable Long id, Model model) {
-        Book book = bookRepository.findById(id).orElse(null);
+        Book book = bookService.findById(id).orElse(null);
         if (book == null) {
             return "redirect:/library";
         }
@@ -49,27 +48,18 @@ public class BookController {
         return "add-book";
     }
 
+    // Updating a book
     @PostMapping("/{id}")
     public String updateBook(@PathVariable Long id, Model model, @ModelAttribute("book") Book book) {
-        book.setId(id);
-        cleanUp(book);
-        bookRepository.save(book);
+        if (bookService.existsById(id)) {
+            bookService.update(id, book);
+        }
         return "redirect:/library";
     }
 
     @PostMapping("/{id}/delete")   // example: becomes /books/5/delete
     public String deleteBook(@PathVariable Long id) {
-        bookRepository.deleteById(id);
+        bookService.delete(id);
         return "redirect:/library";
-    }
-
-    private String convertBlankToNull(String text) {
-        return (text == null || text.isBlank()) ? null : text.trim();
-    }
-
-    private void cleanUp(Book book) {
-        book.setSeriesName(convertBlankToNull(book.getSeriesName()));
-        book.setCoverUrl(convertBlankToNull(book.getCoverUrl()));
-        book.setNotes(convertBlankToNull(book.getNotes()));
     }
 }

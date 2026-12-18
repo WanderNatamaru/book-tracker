@@ -4,24 +4,18 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-import java.util.stream.Collectors;
-
-// import org.springframework.web.bind.annotation.RequestParam;
-
 
 @Controller
 public class StatsController {
-    private final BookRepository bookRepository;
+    private final StatsService statsService;
 
-    public StatsController(BookRepository bookRepository) {
-        this.bookRepository = bookRepository;
+    public StatsController(StatsService statsService) {
+        this.statsService = statsService;
     }
 
     @GetMapping("/stats")
     public String stats(Model model) {
-        List<Book> books = bookRepository.findAll();
+        List<Book> books = statsService.findAllBooks();
 
         // Calculate statistics
         int totalBooks = books.size();
@@ -30,23 +24,14 @@ public class StatsController {
         long soiledCount = books.stream().filter(Book::isSoiled).count();
         int percentRead = (totalBooks <= 0) ? 0 : (int) Math.round(readCount * 100 / totalBooks);
 
-        // Group books by language
-        Map<BookLanguage, Long> byLanguage = books.stream().filter(b -> b.getLanguage() != null).collect(Collectors.groupingBy(Book::getLanguage, TreeMap::new, Collectors.counting()));
-
-        // Group books by format
-        Map<BookFormat, Long> byFormat = books.stream().filter(b -> b.getFormat() != null).collect(Collectors.groupingBy(Book::getFormat, TreeMap::new, Collectors.counting()));
-
-        // Group books by author
-        Map<String, Long> byAuthor = books.stream().filter(b -> b.getAuthor() != null).collect(Collectors.groupingBy(Book::getAuthor, TreeMap::new, Collectors.counting()));
-
         model.addAttribute("totalBooks", totalBooks);
         model.addAttribute("readCount", readCount);
         model.addAttribute("unreadCount", unreadCount);
         model.addAttribute("soiledCount", soiledCount);
         model.addAttribute("percentRead", percentRead);
-        model.addAttribute("byLanguage", byLanguage);
-        model.addAttribute("byFormat", byFormat);
-        model.addAttribute("byAuthor", byAuthor);
+        model.addAttribute("byLanguage", statsService.groupByLanguage());
+        model.addAttribute("byFormat", statsService.groupByFormat());
+        model.addAttribute("byAuthor", statsService.groupByAuthor());
         return "stats";
     }
     
