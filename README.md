@@ -8,6 +8,17 @@ This is a personal project I wanted to do in order to keep track of the books th
 - Filter books by different fields
 - View reading stats
 
+## Architecture
+
+Creating/Adding/Deleting a book
+```mermaid
+graph TD;
+    Browser-->BookController;
+    BookController-->Database[(H2 Database)];
+    BookController-->Template[Thymeleaf Page];
+    Template-->Browser;
+```
+
 ## Tech Stack
 
 - Java 25
