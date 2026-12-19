@@ -1,6 +1,9 @@
 # Book Tracker
 This is a personal project I wanted to do in order to keep track of the books that I read. And since I have a book on Spring, I figured I would create a web application to do just that. Currently I'm using it to track 124 of my books so it's pretty neat for me.
 
+![Library page](/screenshots/library-screenshot.png)
+![Stats page](/screenshots/stats-screenshot.png)
+
 ## Features
 
 - Add, edit, and delete books
