@@ -3,6 +3,7 @@ package sia.book_tracker;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
+import java.util.Collections;
 
 @Service
 public class BookService {
@@ -13,13 +14,14 @@ public class BookService {
     }
 
     public List<Book> findAll() {
-        return bookRepository.findAll();
+        return sortByTitle(bookRepository.findAll());
     }
 
     public List<Book> filter(String search, BookLanguage language, BookFormat format, Boolean read) {
         // An empty string matches every book, so no special case is needed
         String searchText = (search == null) ? "" : search.trim();
-        return bookRepository.filter(searchText, language, format, read);
+        List<Book> books = bookRepository.filter(searchText, language, format, read);
+        return sortByTitle(books);
     }
 
     public Optional<Book> findById(Long id) {
@@ -47,6 +49,11 @@ public class BookService {
     }
 
     // Helper Functions
+    // ↓ So that all queries will be sorted alphabetically by default ↓
+    private List<Book> sortByTitle(List<Book> books) { 
+        Collections.sort(books, new SortByTitle());
+        return books;
+    }
     private String convertBlankToNull(String text) {
         return (text == null || text.isBlank()) ? null : text.trim();
     }
