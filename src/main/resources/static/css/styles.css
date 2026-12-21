@@ -244,3 +244,56 @@ main {
 .edit-button:hover {
     background-color: #21618c;
 }
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+
+    header {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 16px;
+        gap: 8px;
+    }
+
+    .brand {
+        order: 1;
+        margin-right: 0;
+    }
+
+    .add-button {
+        order: 2;
+        margin-left: auto;
+    }
+
+    nav {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    .search-form input[type="text"] {
+        width: 100%;
+    }
+
+    .search-form select {
+        flex: 1 1 140px;
+    }
+
+    .book-form input,
+    .book-form select,
+    .book-form textarea,
+    .search-form input,
+    .search-form select {
+        font-size: 16px;
+    }
+}
