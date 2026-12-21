@@ -1,4 +1,6 @@
-// Purpose: Save drafts when the form is not submitted; Reset when submitted
+// Purpose: Save drafts when the form is not submitted; Reset when submitted.
+// Only used when adding a new book
+
 // Get the form
 const form = document.getElementById("add-book-form");
 

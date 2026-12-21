@@ -7,6 +7,8 @@ xmlns:th="http://www.thymeleaf.org">
         <link rel="stylesheet" th:href="@{/css/styles.css}">
         <!-- Load favicon -->
         <link rel="icon" type="image/png" th:href="@{/images/ninofavicon.jpg}">
+        <!-- Make mobile friendly -->
+        <meta name="viewport" content="width=device-width, initial-scale=1">
     </head>
 
     <body>
@@ -48,45 +50,48 @@ xmlns:th="http://www.thymeleaf.org">
             </p>
 
             <!-- Display Books -->
-            <table th:unless="${#lists.isEmpty(books)}">
-                <thead>
-                    <tr>
-                        <th>Title</th>
-                        <th>Author</th>
-                        <th>Language</th>
-                        <th>Format</th>
-                        <th>Series</th>
-                        <th>Read?</th>
-                        <th></th>   <!-- empty header for the button column -->
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr th:each="book : ${books}">
-                        <td th:text="${book.title}">Title</td>
-                        <td th:text="${book.author}">Author</td>
-                        <td th:text="${book.language}">Language</td>
-                        <td th:text="${book.format}">Format</td>
-                        <td>
-                            <span th:if="${book.seriesName != null}" th:text="${book.seriesName}"></span>
-                            <span th:if="${book.seriesName != null and book.volumeNumber != null and book.volumeNumber > 0}"
-                                th:text="${' #' + book.volumeNumber}"></span>
-                        </td>
-                        <td th:text="${book.read} ? 'Yes' : 'No'">No</td>
-                        <td>   <!-- Edit & Delete Feature -->
-                            <div class="book-actions">
-                                <a class="edit-button" th:href="@{/books/{id}/edit(id=${book.id})}">Edit</a>
+            <div class="table-wrap" th:unless="${#lists.isEmpty(books)}">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Language</th>
+                            <th>Format</th>
+                            <th>Series</th>
+                            <th>Read?</th>
+                            <th></th>   <!-- empty header for the button column -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="book : ${books}">
+                            <td th:text="${book.title}">Title</td>
+                            <td th:text="${book.author}">Author</td>
+                            <td th:text="${book.language}">Language</td>
+                            <td th:text="${book.format}">Format</td>
+                            <td>
+                                <span th:if="${book.seriesName != null}" th:text="${book.seriesName}"></span>
+                                <span th:if="${book.seriesName != null and book.volumeNumber != null and book.volumeNumber > 0}"
+                                    th:text="${' #' + book.volumeNumber}"></span>
+                            </td>
+                            <td th:text="${book.read} ? 'Yes' : 'No'">No</td>
+                            <td>   <!-- Edit & Delete Feature -->
+                                <div class="book-actions">
+                                    <a class="edit-button" th:href="@{/books/{id}/edit(id=${book.id})}">Edit</a>
 
-                                <form th:action="@{/books/{id}/delete(id=${book.id})}"
-                                method="post"
-                                onsubmit="return confirm('Delete this book?');">
-                                    <button type="submit" class="delete-button">Delete</button>
-                                </form>
-                            </div>
-                            
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+                                    <form th:action="@{/books/{id}/delete(id=${book.id})}"
+                                    method="post"
+                                    onsubmit="return confirm('Delete this book?');">
+                                        <button type="submit" class="delete-button">Delete</button>
+                                    </form>
+                                </div>
+                                
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
 
         </main>
 
